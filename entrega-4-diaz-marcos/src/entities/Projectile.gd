@@ -6,7 +6,8 @@ extends Node2D
 
 @onready var lifetime_timer: Timer = $LifetimeTimer
 @onready var hitbox: Area2D = $Hitbox
-@onready var projectile_animations: AnimationPlayer = $ProjectileAnimations
+@onready var projectile_animations: AnimatedSprite2D = $AnimationPivotProjectile/ProjectileAnimations
+@onready var animation_pivot_projectile: Node2D = $AnimationPivotProjectile
 
 @export var VELOCITY: float = 800.0
 
@@ -16,23 +17,28 @@ var direction: Vector2
 func initialize(spawn_position: Vector2, direction: Vector2) -> void:
 	self.direction = direction
 	global_position = spawn_position
-	rotation = direction.angle()
+	animation_pivot_projectile.rotation = direction.angle() + PI
 	lifetime_timer.timeout.connect(_on_lifetime_timer_timeout)
 	lifetime_timer.start()
+	projectile_animations.animation_finished.connect(_on_projectile_animations_finished)
 	
 	## Ahora definimos que la implementación de proyectiles usará un AnimationPlayer
 	## que contendrá 3 animaciones claves: fire_start, fire_loop y hit.
 	## Acá lo que hacemos es definir que iniciará con "fire_start" para darle
 	## un arranque, y encolamos a "fire_loop" para que se reproduzca solo.
-	
+
 	## Un factor importante es que cada escena que herede de esta debe implementar
 	## su propia variación de la animación, seleccionando el nodo de AnimationPlayer
 	## y volviendo únicos a la escena sus sub-recursos, para que no se mezclen con los otros
 	## hermanos, ya que las animaciones califican como "Resources" y son únicos, y,
 	## por lo tanto, compartidos.
-	projectile_animations.play("fire_start")
-	projectile_animations.queue("fire_loop")
+	
+	#projectile_animations.play("fire_start")
+	projectile_animations.play("fire_loop")
 
+func _on_projectile_animations_finished() -> void:
+	if projectile_animations.animation == "hit":
+		_remove()
 
 func _physics_process(delta: float) -> void:
 	position += direction * VELOCITY * delta

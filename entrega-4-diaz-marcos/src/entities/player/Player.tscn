@@ -95,7 +95,7 @@ platform_floor_layers = 4294901761
 script = ExtResource("1")
 ACCELERATION = 300.0
 H_SPEED_LIMIT = 300.0
-jump_speed = 300
+jump_speed = 600
 push_force = 160.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1345145802]
@@ -127,4 +127,5 @@ rotation = 1.5707964
 texture = ExtResource("3_lvau8")
 
 [node name="WeaponTip" type="Marker2D" parent="WeaponContainer/Weapon" unique_id=398397118]
-position = Vector2(0.06350708, -5.165405)
+position = Vector2(5.063507, 0.8345952)
+rotation = 1.5707964
