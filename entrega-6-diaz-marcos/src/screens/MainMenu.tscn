@@ -192,7 +192,6 @@ script = ExtResource("6")
 movement_strength = 0.25
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2033270665]
-visible = false
 
 [node name="Container" type="Control" parent="CanvasLayer" unique_id=1273843994]
 layout_mode = 3
