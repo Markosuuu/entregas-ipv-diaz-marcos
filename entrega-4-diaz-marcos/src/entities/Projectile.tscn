@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cgadr55reetnl"]
+
+[ext_resource type="Script" uid="uid://0yxqa7pr5dye" path="res://src/entities/Projectile.gd" id="1"]
+
+[node name="Projectile" type="Node2D" unique_id=1768386063]
+script = ExtResource("1")
+
+[node name="LifetimeTimer" type="Timer" parent="." unique_id=469668775]
+
+[node name="AnimationPivotProjectile" type="Node2D" parent="." unique_id=1020246218]
+
+[node name="ProjectileAnimations" type="AnimatedSprite2D" parent="AnimationPivotProjectile" unique_id=1723727255]
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1310281489]
+collision_layer = 0
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
