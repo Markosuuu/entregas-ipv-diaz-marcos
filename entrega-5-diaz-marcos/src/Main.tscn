@@ -126,23 +126,27 @@ zoom_speed = 1.0
 [node name="Enemies" type="Node2D" parent="Environment/Entities" unique_id=2034728958]
 
 [node name="AstarTilemap" parent="Environment/Entities/Enemies" unique_id=1481996578 instance=ExtResource("7_k2i6c")]
+tile_map_data = PackedByteArray("AAArABEAAAAAAAAAAAArABIAAAAAAAAAAAArABMAAAAAAAAAAAAsABMAAAAAAAAAAAAtABMAAAAAAAAAAAAuABMAAAAAAAAAAAAvABMAAAAAAAAAAAAwABMAAAAAAAAAAAAxABMAAAAAAAAAAAAyABMAAAAAAAAAAAAzABMAAAAAAAAAAAA0ABMAAAAAAAAAAAA1ABMAAAAAAAAAAAA2ABMAAAAAAAAAAAA3ABMAAAAAAAAAAAA4ABMAAAAAAAAAAAA5ABMAAAAAAAAAAAA6ABMAAAAAAAAAAAA7ABMAAAAAAAAAAAA8ABMAAAAAAAAAAAA9ABMAAAAAAAAAAAA9ABIAAAAAAAAAAAA9ABEAAAAAAAAAAAA8ABEAAAAAAAAAAAA7ABEAAAAAAAAAAAA6ABEAAAAAAAAAAAA5ABEAAAAAAAAAAAA4ABEAAAAAAAAAAAA3ABEAAAAAAAAAAAA2ABEAAAAAAAAAAAA1ABEAAAAAAAAAAAA0ABEAAAAAAAAAAAAzABEAAAAAAAAAAAAyABEAAAAAAAAAAAAxABEAAAAAAAAAAAAwABEAAAAAAAAAAAAvABEAAAAAAAAAAAAuABEAAAAAAAAAAAAtABEAAAAAAAAAAAAsABEAAAAAAAAAAAAsABIAAAAAAAAAAAAtABIAAAAAAAAAAAAuABIAAAAAAAAAAAAvABIAAAAAAAAAAAAwABIAAAAAAAAAAAAxABIAAAAAAAAAAAAyABIAAAAAAAAAAAAzABIAAAAAAAAAAAA0ABIAAAAAAAAAAAA1ABIAAAAAAAAAAAA2ABIAAAAAAAAAAAA3ABIAAAAAAAAAAAA4ABIAAAAAAAAAAAA5ABIAAAAAAAAAAAA6ABIAAAAAAAAAAAA7ABIAAAAAAAAAAAA8ABIAAAAAAAAAAAA=")
 
-[node name="Turret" parent="Environment/Entities/Enemies" unique_id=373609239 instance=ExtResource("9")]
+[node name="Turret" parent="Environment/Entities/Enemies" unique_id=373609239 node_paths=PackedStringArray("pathfinding") instance=ExtResource("9")]
 position = Vector2(1801, 211)
+pathfinding = NodePath("../AstarTilemap")
 
-[node name="TurretsSpawner" type="Marker2D" parent="Environment/Entities/Enemies" unique_id=831699695]
+[node name="TurretsSpawner" type="Marker2D" parent="Environment/Entities/Enemies" unique_id=831699695 node_paths=PackedStringArray("pathfinding")]
 position = Vector2(689, 270)
 script = ExtResource("4")
 turret_scene = ExtResource("9")
 amount = 3
 extents = Vector2(300, 50)
+pathfinding = NodePath("../AstarTilemap")
 
-[node name="TurretsSpawner2" type="Marker2D" parent="Environment/Entities/Enemies" unique_id=382735344]
+[node name="TurretsSpawner2" type="Marker2D" parent="Environment/Entities/Enemies" unique_id=382735344 node_paths=PackedStringArray("pathfinding")]
 position = Vector2(1370, 173)
 script = ExtResource("4")
 turret_scene = ExtResource("9")
 amount = 6
 extents = Vector2(250, 300)
+pathfinding = NodePath("../AstarTilemap")
 
 [node name="Objects" type="Node2D" parent="Environment" unique_id=857284672]
 z_as_relative = false
