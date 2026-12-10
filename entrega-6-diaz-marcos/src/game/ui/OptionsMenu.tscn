@@ -69,6 +69,7 @@ offset_right = -5.0
 offset_bottom = 27.0
 grow_horizontal = 2
 grow_vertical = 2
+horizontal_scroll_mode = 3
 
 [node name="ListadoControles" type="VBoxContainer" parent="MainPanelMargin/MainPanel/VScrollBar" unique_id=682705571]
 layout_mode = 2
@@ -88,6 +89,26 @@ action_name = "Move right"
 layout_mode = 2
 action_input = "S"
 action_name = "Move down"
+
+[node name="PanelDeControles4" parent="MainPanelMargin/MainPanel/VScrollBar/ListadoControles" unique_id=1107631577 instance=ExtResource("2_vrbqv")]
+layout_mode = 2
+action_input = "W"
+action_name = "Move up"
+
+[node name="PanelDeControles5" parent="MainPanelMargin/MainPanel/VScrollBar/ListadoControles" unique_id=1343803131 instance=ExtResource("2_vrbqv")]
+layout_mode = 2
+action_input = "Right click"
+action_name = "Distance attack"
+
+[node name="PanelDeControles6" parent="MainPanelMargin/MainPanel/VScrollBar/ListadoControles" unique_id=1563446117 instance=ExtResource("2_vrbqv")]
+layout_mode = 2
+action_input = "Left click"
+action_name = "Attack"
+
+[node name="PanelDeControles7" parent="MainPanelMargin/MainPanel/VScrollBar/ListadoControles" unique_id=1790806178 instance=ExtResource("2_vrbqv")]
+layout_mode = 2
+action_input = "Wheel"
+action_name = "TP Attack"
 
 [node name="ReturnButton" type="Button" parent="MainPanelMargin/MainPanel" unique_id=1600701779]
 layout_mode = 1
