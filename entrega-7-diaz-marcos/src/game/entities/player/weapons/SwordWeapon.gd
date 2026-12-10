@@ -29,6 +29,13 @@ extends AbstractWeapon
 @export var safety_shape: Shape2D
 @export var dash_damage: int = 5
 
+# Sonidos
+@onready var attack_sounds: Dictionary[AbstractWeapon.ATT_TYPE, AudioStreamPlayer] = {
+	ATT_TYPE.PRIMARY: $Sonidos/CutSound,
+	ATT_TYPE.SECONDARY: $Sonidos/DistanceSound,
+	ATT_TYPE.SPECIAL: $Sonidos/CutDashSound,
+}
+
 var aim_point: Vector2
 var character: Player
 
@@ -91,6 +98,7 @@ func update_weapon(_delta: float, p_character: Node, can_attack: bool = true) ->
 func attack(type: int) -> void:
 	# No disparo de inmediato, sino que delego a una animación de disparo
 	attacks_anim.play(anim_map[type])
+	_play_attack_sound(0)
 	aim_point = get_global_mouse_position()
 
 
@@ -98,6 +106,7 @@ func attack(type: int) -> void:
 # el proyectil
 func _attack(type: int) -> void:
 	var projectile_instance: Node = projectile_scenes[type].instantiate()
+	_play_attack_sound(1)
 	projectile_container.add_child(projectile_instance)
 	projectile_instance.initialize(
 		global_position,
@@ -233,6 +242,7 @@ func _attack_dash(type: int) -> void:
 	character.velocity = vector_to_final.normalized() * character.h_speed_limit
 	_apply_cut_impulse()
 	# Teleportamos al jugador
+	_play_attack_sound(2)
 	character.global_position = final_point
 	# Y le drenamos la stamina correspondiente
 	character.sum_stamina(-stamina_drain[type])
@@ -255,3 +265,7 @@ func _on_cut_area_body_entered(body: Node2D) -> void:
 		body.notify_hit(-cut_damage)
 	if &"velocity" in body && body is Node2D:
 		body.velocity += global_position.direction_to(aim_point) * cut_push
+
+
+func _play_attack_sound(type: int) -> void:
+	attack_sounds[type].play()

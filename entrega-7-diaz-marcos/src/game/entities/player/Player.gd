@@ -26,6 +26,11 @@ signal died()
 @onready var body: Sprite2D = %Body
 @onready var floor_raycasts: Array = $FloorRaycasts.get_children()
 
+# Sonidos
+@onready var walk_sound: AudioStreamPlayer = $Sonidos/WalkSound
+@onready var jump_sound: AudioStreamPlayer = $Sonidos/JumpSound
+@onready var dash_sound: AudioStreamPlayer = $Sonidos/DashSound
+
 @export var acceleration: float = 3750.0 # Lo multiplicamos por delta, asi que es 60.0 / (1.0 / 60.0)
 @export var h_speed_limit: float = 300.0
 @export var jump_speed: int = 500
@@ -106,6 +111,7 @@ func _handle_move_input(delta: float) -> void:
 		# Giramos el sprite dependiendo de a dónde nos movemos
 		# 1 para derecha, -1 para izquierda, pero nunca 0
 		body_pivot.scale.x = 1 - 2 * float(h_movement_direction < 0)
+
 
 
 # Se extrae el comportamiento del manejo de la aplicación de fricción

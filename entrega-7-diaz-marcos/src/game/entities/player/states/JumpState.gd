@@ -6,6 +6,7 @@ var jumps: int = 0
 
 
 func enter() -> void:
+	character.jump_sound.play()
 	character.velocity.y = -character.jump_speed
 	character._play_animation(&"jump")
 
@@ -21,6 +22,7 @@ func handle_input(event: InputEvent) -> void:
 	):
 		finished.emit(&"dash")
 	elif event.is_action_pressed(&"jump") && jumps < jumps_limit:
+		character.jump_sound.play()
 		jumps += 1
 		character.velocity.y = -character.jump_speed
 		character._play_animation(&"jump")

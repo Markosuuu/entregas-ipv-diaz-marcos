@@ -30,6 +30,7 @@ func enter() -> void:
 	if  !dash_cooldown_timer.is_stopped() || character.stamina < dash_stamina_cost:
 		finished.emit(&"walk")
 	else:
+		character.dash_sound.play()
 		dash_timer.start(dash_time)
 		character.sum_stamina(-dash_stamina_cost)
 		character._play_animation(&"dash")

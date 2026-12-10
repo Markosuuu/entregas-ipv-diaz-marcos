@@ -4,9 +4,11 @@ extends PlayerState
 # Al entrar se activa primero la animación "walk"
 func enter() -> void:
 	character._play_animation(&"walk")
+	character.walk_sound.play()
 
 
 func exit() -> void:
+	character.walk_sound.stop()
 	return
 
 
