@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://fqdrp7s8w8u8"]
+
+[ext_resource type="FontFile" path="res://assets/fonts/Default-Medium.tres" id="1_e2itt"]
+[ext_resource type="Script" uid="uid://b83nkkv1lk144" path="res://src/game/ui/options_menu.gd" id="1_vrbqv"]
+[ext_resource type="PackedScene" uid="uid://b6gmlax2qec03" path="res://src/game/ui/PanelDeControles.tscn" id="2_vrbqv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t4mfc"]
+bg_color = Color(0.5251457, 0.29012644, 0.12429447, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="OptionsMenu" type="Control" unique_id=850841994]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_vrbqv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1549682092]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5019608, 0.29803923, 0.13725491, 0.5019608)
+
+[node name="MainPanelMargin" type="MarginContainer" parent="." unique_id=2129555946]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 20
+
+[node name="MainPanel" type="Panel" parent="MainPanelMargin" unique_id=399723122]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t4mfc")
+
+[node name="OptionsTitle" type="Label" parent="MainPanelMargin/MainPanel" unique_id=971295957]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_e2itt")
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VScrollBar" type="ScrollContainer" parent="MainPanelMargin/MainPanel" unique_id=282843431]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -40.0
+offset_right = -5.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 3
+
+[node name="ListadoControles" type="VBoxContainer" parent="MainPanelMargin/MainPanel/VScrollBar" unique_id=682705571]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelDeControles" parent="MainPanelMargin/MainPanel/VScrollBar/ListadoControles" unique_id=1752163164 instance=ExtResource("2_vrbqv")]
+layout_mode = 2
+action_input = "A"
+action_name = "Move left"
+
+[node name="PanelDeControles2" parent="MainPanelMargin/MainPanel/VScrollBar/ListadoControles" unique_id=1917229288 instance=ExtResource("2_vrbqv")]
+layout_mode = 2
+action_input = "D"
+action_name = "Move right"
+
+[node name="PanelDeControles3" parent="MainPanelMargin/MainPanel/VScrollBar/ListadoControles" unique_id=525057329 instance=ExtResource("2_vrbqv")]
+layout_mode = 2
+action_input = "S"
+action_name = "Move down"
+
+[node name="PanelDeControles4" parent="MainPanelMargin/MainPanel/VScrollBar/ListadoControles" unique_id=1107631577 instance=ExtResource("2_vrbqv")]
+layout_mode = 2
+action_input = "W"
+action_name = "Move up"
+
+[node name="PanelDeControles5" parent="MainPanelMargin/MainPanel/VScrollBar/ListadoControles" unique_id=1343803131 instance=ExtResource("2_vrbqv")]
+layout_mode = 2
+action_input = "Right click"
+action_name = "Distance attack"
+
+[node name="PanelDeControles6" parent="MainPanelMargin/MainPanel/VScrollBar/ListadoControles" unique_id=1563446117 instance=ExtResource("2_vrbqv")]
+layout_mode = 2
+action_input = "Left click"
+action_name = "Attack"
+
+[node name="PanelDeControles7" parent="MainPanelMargin/MainPanel/VScrollBar/ListadoControles" unique_id=1790806178 instance=ExtResource("2_vrbqv")]
+layout_mode = 2
+action_input = "Wheel"
+action_name = "TP Attack"
+
+[node name="ReturnButton" type="Button" parent="MainPanelMargin/MainPanel" unique_id=1600701779]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -30.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_e2itt")
+text = "Return"
+
+[connection signal="pressed" from="MainPanelMargin/MainPanel/ReturnButton" to="." method="hide"]
