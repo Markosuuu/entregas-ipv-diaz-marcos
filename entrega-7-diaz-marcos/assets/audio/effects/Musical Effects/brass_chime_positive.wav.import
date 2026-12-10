@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dfcn1ykvk36eu"
+path="res://.godot/imported/brass_chime_positive.wav-27cbdc2e1c5a891ea23b72151409fdae.sample"
+
+[deps]
+
+source_file="res://assets/audio/effects/Musical Effects/brass_chime_positive.wav"
+dest_files=["res://.godot/imported/brass_chime_positive.wav-27cbdc2e1c5a891ea23b72151409fdae.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

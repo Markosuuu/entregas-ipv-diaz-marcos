@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://k4x7eorgy38p"
+path="res://.godot/imported/8. Timeless Journey.ogg-145b3e2f3c457cd9ac10e3972e11da0f.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/music/Tracks/ogg/8. Timeless Journey.ogg"
+dest_files=["res://.godot/imported/8. Timeless Journey.ogg-145b3e2f3c457cd9ac10e3972e11da0f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
