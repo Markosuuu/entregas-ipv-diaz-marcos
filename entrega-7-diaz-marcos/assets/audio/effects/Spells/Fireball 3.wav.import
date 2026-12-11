@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b4c0y50k36fur"
+path="res://.godot/imported/Fireball 3.wav-5161b1c71baa52f122737d92f995e43f.sample"
+
+[deps]
+
+source_file="res://assets/audio/effects/Spells/Fireball 3.wav"
+dest_files=["res://.godot/imported/Fireball 3.wav-5161b1c71baa52f122737d92f995e43f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

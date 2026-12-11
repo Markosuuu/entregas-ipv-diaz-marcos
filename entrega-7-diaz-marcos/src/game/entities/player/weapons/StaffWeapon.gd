@@ -13,6 +13,12 @@ extends AbstractWeapon
 @onready var weapon_tip: Node2D = $WeaponTip
 @onready var fx_anim: AnimationPlayer = $FXAnim
 
+@onready var fire_sounds: Dictionary[AbstractWeapon.ATT_TYPE, AudioStreamPlayer] = {
+	ATT_TYPE.PRIMARY: $Sonidos/Ataque1Sound,
+	ATT_TYPE.SECONDARY: $Sonidos/Ataque2Sound,
+	ATT_TYPE.SPECIAL: $Sonidos/Ataque3Sound,
+}
+
 @export var projectile_scenes: Array[PackedScene]
 @export var mana_drain: PackedFloat32Array = PackedFloat32Array([2.0, 1.0, 5.0])
 
@@ -39,6 +45,8 @@ func exit() -> void:
 	super.exit()
 	if fire_tween:
 		fire_tween.kill()
+	for sound: AudioStreamPlayer in fire_sounds.values():
+		sound.stop()
 	fx_anim.play("RESET")
 	await fx_anim.animation_finished
 	rotation = deg_to_rad(-90)
@@ -75,6 +83,7 @@ func attack(type: int) -> void:
 ## La animación de disparo llama a esta función que va a ser la que instancie
 ## el proyectil
 func _fire(type: int) -> void:
+	fire_sounds[type].play()
 	var projectile_instance: Node = projectile_scenes[type].instantiate()
 	projectile_container.add_child(projectile_instance)
 	projectile_instance.initialize(

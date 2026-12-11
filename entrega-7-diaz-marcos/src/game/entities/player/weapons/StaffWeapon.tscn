@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://d1x7egwwqxvb3"]
+[gd_scene format=3 uid="uid://d1x7egwwqxvb3"]
 
 [ext_resource type="Script" uid="uid://42cn0s3ydahc" path="res://src/game/entities/player/weapons/StaffWeapon.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://dt1ufodscjoao" path="res://assets/textures/fx/hits/hits-4/hits-4-4.png" id="2"]
@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" path="res://src/game/entities/projectiles/regular/MagicBolt.tscn" id="9"]
 [ext_resource type="PackedScene" uid="uid://pgp2be8qcdnm" path="res://src/game/entities/projectiles/WindBolt.tscn" id="10"]
 [ext_resource type="PackedScene" uid="uid://bvwdhpmilwh0p" path="res://src/game/entities/projectiles/Explosion.tscn" id="11"]
+[ext_resource type="AudioStream" uid="uid://bumbdwnp1gq1p" path="res://assets/audio/effects/Spells/Fireball 1.wav" id="12_n0j8u"]
+[ext_resource type="AudioStream" uid="uid://bmcbo5j28h3n2" path="res://assets/audio/effects/Spells/Waterspray 1.wav" id="13_qg61o"]
+[ext_resource type="AudioStream" uid="uid://dvp7xibfkteb8" path="res://assets/audio/effects/Spells/Firespray 2.wav" id="14_n0j8u"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oxybw"]
 
@@ -183,17 +186,17 @@ _data = {
 &"wind": SubResource("11")
 }
 
-[node name="StaffWeapon" type="Node2D"]
+[node name="StaffWeapon" type="Node2D" unique_id=113636178]
 rotation = -1.5708
 script = ExtResource("1")
 projectile_scenes = Array[PackedScene]([ExtResource("9"), ExtResource("10"), ExtResource("11")])
 weapon_icon = ExtResource("4")
 
-[node name="Sprite" type="Sprite2D" parent="."]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1459777055]
 rotation = 1.5708
 texture = ExtResource("4")
 
-[node name="ManaBar" type="ProgressBar" parent="Sprite"]
+[node name="ManaBar" type="ProgressBar" parent="Sprite" unique_id=1744980860]
 unique_name_in_owner = true
 anchors_preset = -1
 offset_left = -1.0
@@ -207,14 +210,23 @@ max_value = 10.0
 value = 5.0
 show_percentage = false
 
-[node name="WeaponTip" type="Marker2D" parent="."]
+[node name="WeaponTip" type="Marker2D" parent="." unique_id=1895623737]
 position = Vector2(13.0635, -0.165404)
 
-[node name="FXAnim" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_oxybw")
-}
+[node name="FXAnim" type="AnimationPlayer" parent="." unique_id=844459535]
+libraries/ = SubResource("AnimationLibrary_oxybw")
 
-[node name="FX" type="Sprite2D" parent="."]
+[node name="FX" type="Sprite2D" parent="." unique_id=195813458]
 position = Vector2(5, 0)
 scale = Vector2(0.5, 0.5)
+
+[node name="Sonidos" type="Node" parent="." unique_id=351358102]
+
+[node name="Ataque1Sound" type="AudioStreamPlayer" parent="Sonidos" unique_id=851173629]
+stream = ExtResource("12_n0j8u")
+
+[node name="Ataque2Sound" type="AudioStreamPlayer" parent="Sonidos" unique_id=1399479623]
+stream = ExtResource("13_qg61o")
+
+[node name="Ataque3Sound" type="AudioStreamPlayer" parent="Sonidos" unique_id=2118170910]
+stream = ExtResource("14_n0j8u")

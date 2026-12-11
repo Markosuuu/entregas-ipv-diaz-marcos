@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://mnthsjy8nrah"
+path="res://.godot/imported/Firebuff 2.wav-e0b1d7381b85eed30b382c3c609040a8.sample"
+
+[deps]
+
+source_file="res://assets/audio/effects/Spells/Firebuff 2.wav"
+dest_files=["res://.godot/imported/Firebuff 2.wav-e0b1d7381b85eed30b382c3c609040a8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
