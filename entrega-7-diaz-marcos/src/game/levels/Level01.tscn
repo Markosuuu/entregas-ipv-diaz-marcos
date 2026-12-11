@@ -23,7 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://tigqw850wuuy" path="res://src/game/ui/tutorials/ActionTutorial.tscn" id="19_ilqdu"]
 [ext_resource type="PackedScene" uid="uid://d1x7egwwqxvb3" path="res://src/game/entities/player/weapons/StaffWeapon.tscn" id="19_xcfqc"]
 [ext_resource type="PackedScene" uid="uid://cm2pqnnj1frlv" path="res://src/game/environment/pickables/HealingMushroom.tscn" id="21_rhdan"]
-[ext_resource type="AudioStream" uid="uid://bpbof57eiptfw" path="res://assets/audio/music/Loops/wav/1. Ancient Echoes Loop.wav" id="24_7aknm"]
+[ext_resource type="AudioStream" uid="uid://bpbof57eiptfw" path="res://assets/audio/music/1. Ancient Echoes Loop.wav" id="24_7aknm"]
 
 [sub_resource type="Animation" id="Animation_rhdan"]
 length = 0.001
