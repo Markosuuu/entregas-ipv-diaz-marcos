@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cfpuu1n4dca55"
+path="res://.godot/imported/Ice Freeze 1.wav-48c24d310bf07e4abe1654aaa3fdb641.sample"
+
+[deps]
+
+source_file="res://assets/audio/effects/Spells/Ice Freeze 1.wav"
+dest_files=["res://.godot/imported/Ice Freeze 1.wav-48c24d310bf07e4abe1654aaa3fdb641.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

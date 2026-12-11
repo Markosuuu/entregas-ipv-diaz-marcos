@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://came6y43gb30w"
+path="res://.godot/imported/sitar_level_start.wav-084c3bb9d64db19f92d590a314424de1.sample"
+
+[deps]
+
+source_file="res://assets/audio/effects/Musical Effects/sitar_level_start.wav"
+dest_files=["res://.godot/imported/sitar_level_start.wav-084c3bb9d64db19f92d590a314424de1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
