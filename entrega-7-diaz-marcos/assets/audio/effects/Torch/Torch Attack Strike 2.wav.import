@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://5ce5tsgb1j6n"
+path="res://.godot/imported/Torch Attack Strike 2.wav-7c2ef21d79b45498f7e1d6bd51f22368.sample"
+
+[deps]
+
+source_file="res://assets/audio/effects/Torch/Torch Attack Strike 2.wav"
+dest_files=["res://.godot/imported/Torch Attack Strike 2.wav-7c2ef21d79b45498f7e1d6bd51f22368.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

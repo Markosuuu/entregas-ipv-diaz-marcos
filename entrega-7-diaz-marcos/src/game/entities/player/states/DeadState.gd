@@ -7,6 +7,7 @@ extends PlayerState
 func enter() -> void:
 	character.died.emit()
 	character._play_animation(&"die")
+	character.death_sound.play()
 
 
 func exit() -> void:

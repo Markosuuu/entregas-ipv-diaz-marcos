@@ -12,6 +12,8 @@
 [ext_resource type="AudioStream" uid="uid://d01rtja287syx" path="res://assets/audio/effects/Footsteps/foley_footstep_gravel_3.wav" id="10_1xeb6"]
 [ext_resource type="AudioStream" uid="uid://cm1qryfq4kswv" path="res://assets/audio/effects/Other/whoosh_1.wav" id="11_mnklk"]
 [ext_resource type="AudioStream" uid="uid://pe3timlox1wf" path="res://assets/audio/effects/Combat and Gore/swipe.wav" id="12_21lm3"]
+[ext_resource type="AudioStream" uid="uid://b3n8bnsw3n8vh" path="res://assets/audio/effects/Retro/hurt.wav" id="13_jvc47"]
+[ext_resource type="AudioStream" uid="uid://84uv1j1hsje0" path="res://assets/audio/effects/Retro/explosion_large.wav" id="14_sjjc5"]
 
 [sub_resource type="CapsuleShape2D" id="1"]
 radius = 4.0
@@ -331,6 +333,12 @@ stream = ExtResource("11_mnklk")
 
 [node name="DashSound" type="AudioStreamPlayer" parent="Sonidos" unique_id=1960417747]
 stream = ExtResource("12_21lm3")
+
+[node name="DanioSound" type="AudioStreamPlayer" parent="Sonidos" unique_id=1485355131]
+stream = ExtResource("13_jvc47")
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="Sonidos" unique_id=909242005]
+stream = ExtResource("14_sjjc5")
 
 [connection signal="healed" from="." to="StateMachine" method="notify_healed"]
 [connection signal="hit" from="." to="StateMachine" method="notify_hit"]

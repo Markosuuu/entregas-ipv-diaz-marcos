@@ -9,8 +9,14 @@ signal hp_changed(hp, max_hp)
 @onready var body_anim: AnimatedSprite2D = $Body
 @onready var hp_progress: ProgressBar = $HpProgress
 
+# Sonidos
+@onready var attack_sound: AudioStreamPlayer = $Sonidos/AttackSound
+@onready var death_sound: AudioStreamPlayer = $Sonidos/DeathSound
+@onready var danio_sound: AudioStreamPlayer = $Sonidos/DanioSound
+
 @export var projectile_scene: PackedScene
 @export var pathfinding: PathfindAstar
+
 
 
 var target: Node2D
@@ -35,6 +41,7 @@ func initialize(turret_pos: Vector2, projectile_container: Node) -> void:
 
 func _fire() -> void:
 	if target != null:
+		attack_sound.play()
 		var proj_instance: Node = projectile_scene.instantiate()
 		if _projectile_container == null:
 			_projectile_container = get_parent()
@@ -82,6 +89,9 @@ func _sum_hp(amount: int) -> void:
 	hp_progress.max_value = max_hp
 	hp_progress.value = hp
 	hp_changed.emit(hp, max_hp)
+	
+	if amount < 0 and hp > 0:
+		danio_sound.play()
 	
 	if hp_tween:
 		hp_tween.kill()

@@ -30,6 +30,8 @@ signal died()
 @onready var walk_sound: AudioStreamPlayer = $Sonidos/WalkSound
 @onready var jump_sound: AudioStreamPlayer = $Sonidos/JumpSound
 @onready var dash_sound: AudioStreamPlayer = $Sonidos/DashSound
+@onready var danio_sound: AudioStreamPlayer = $Sonidos/DanioSound
+@onready var death_sound: AudioStreamPlayer = $Sonidos/DeathSound
 
 @export var acceleration: float = 3750.0 # Lo multiplicamos por delta, asi que es 60.0 / (1.0 / 60.0)
 @export var h_speed_limit: float = 300.0
@@ -172,6 +174,8 @@ func sum_hp(amount: int) -> void:
 	hp_changed.emit(hp, max_hp)
 	print("hp_changed %s %s" % [hp, max_hp])
 	_animate_hp_damage()
+	if amount < 0 and hp > 0:
+		danio_sound.play()
 
 
 var hp_damage_tween: Tween

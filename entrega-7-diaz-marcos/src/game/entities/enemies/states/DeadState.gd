@@ -6,6 +6,7 @@ extends TurretState
 func enter() -> void:
 	# Seteamos todas las variables de muerte para que no joda
 	character._play_animation(&"dead")
+	character.death_sound.play()
 	character.dead = true
 	character.collision_layer = 0
 	character.collision_mask = 0
