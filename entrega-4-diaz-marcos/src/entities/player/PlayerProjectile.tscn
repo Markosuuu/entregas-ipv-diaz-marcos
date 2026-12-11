@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://dnl107pupmqic"]
+
+[ext_resource type="PackedScene" uid="uid://cgadr55reetnl" path="res://src/entities/Projectile.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://c0dtic4faccuo" path="res://assets/textures/fx/bolt/bolt1.png" id="2_k560y"]
+[ext_resource type="Texture2D" uid="uid://byb8a46xw8hvo" path="res://assets/textures/fx/bolt/bolt2.png" id="3_3xva6"]
+[ext_resource type="Texture2D" uid="uid://cumdu64mhxypv" path="res://assets/textures/fx/bolt/bolt3.png" id="4_7x7rd"]
+[ext_resource type="Texture2D" uid="uid://biquvrchicyrk" path="res://assets/textures/fx/bolt/bolt4.png" id="5_yptx2"]
+[ext_resource type="Texture2D" uid="uid://bur6lguo7bcxy" path="res://assets/textures/fx/hits/hits-3/hits-3-1.png" id="6_k2lne"]
+[ext_resource type="Texture2D" uid="uid://bskk4nc6ft7e7" path="res://assets/textures/fx/hits/hits-4/hits-4-1.png" id="6_ohpj4"]
+[ext_resource type="Texture2D" uid="uid://bq3wg38jny7i4" path="res://assets/textures/fx/hits/hits-3/hits-3-2.png" id="7_4f5x2"]
+[ext_resource type="Texture2D" uid="uid://bdxlb2yl2ajet" path="res://assets/textures/fx/hits/hits-4/hits-4-2.png" id="7_8hrer"]
+[ext_resource type="Texture2D" uid="uid://b8qq56704hrme" path="res://assets/textures/fx/hits/hits-4/hits-4-3.png" id="8_enq2l"]
+[ext_resource type="Texture2D" uid="uid://bskpjgaxwpaw0" path="res://assets/textures/fx/hits/hits-3/hits-3-3.png" id="8_mmob7"]
+[ext_resource type="Texture2D" uid="uid://blawwyr4muqyj" path="res://assets/textures/fx/hits/hits-4/hits-4-4.png" id="9_5db4q"]
+[ext_resource type="Texture2D" uid="uid://y1ag5lqs8e82" path="res://assets/textures/fx/hits/hits-3/hits-3-4.png" id="9_sqwf7"]
+[ext_resource type="Texture2D" uid="uid://bws15wqxc35tk" path="res://assets/textures/fx/hits/hits-3/hits-3-5.png" id="10_16v1e"]
+[ext_resource type="Texture2D" uid="uid://cgew2r37jvvro" path="res://assets/textures/fx/hits/hits-4/hits-4-5.png" id="10_m0br2"]
+[ext_resource type="Texture2D" uid="uid://bon44ab6dvh6l" path="res://assets/textures/fx/hits/hits-4/hits-4-6.png" id="11_xslqj"]
+[ext_resource type="Texture2D" uid="uid://jr8lurmjm5p7" path="res://assets/textures/fx/hits/hits-4/hits-4-7.png" id="12_8utj8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7x7xp"]
+atlas = ExtResource("2_k560y")
+region = Rect2(0, 0, 48, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7l84f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7x7xp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_3xva6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7x7rd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_yptx2")
+}],
+"loop": 1,
+"name": &"fire_loop",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_ohpj4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_8hrer")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_enq2l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_5db4q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_m0br2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_xslqj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_8utj8")
+}],
+"loop": 0,
+"name": &"fire_start",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_k2lne")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_4f5x2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_mmob7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_sqwf7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_16v1e")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 9.0
+}]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 8.0
+
+[node name="PlayerProjectile" unique_id=1560986226 instance=ExtResource("1")]
+
+[node name="ProjectileAnimations" parent="AnimationPivotProjectile" parent_id_path=PackedInt32Array(1020246218) index="0" unique_id=1723727255]
+sprite_frames = SubResource("SpriteFrames_7l84f")
+animation = &"fire_start"
+
+[node name="Hitbox" parent="." index="2" unique_id=1310281489]
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" index="0" unique_id=891071742]
+shape = SubResource("1")

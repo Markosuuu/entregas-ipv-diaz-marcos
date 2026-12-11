@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bhs3lrx20ldwf"
+path="res://.godot/imported/1. Ancient Echoes.wav-9c03353f8775287064aec9ed08cee065.sample"
+
+[deps]
+
+source_file="res://assets/audio/music/Tracks/wav/1. Ancient Echoes.wav"
+dest_files=["res://.godot/imported/1. Ancient Echoes.wav-9c03353f8775287064aec9ed08cee065.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

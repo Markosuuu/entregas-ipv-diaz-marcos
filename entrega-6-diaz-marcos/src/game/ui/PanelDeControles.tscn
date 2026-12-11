@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b6gmlax2qec03"]
+
+[ext_resource type="Script" uid="uid://xd8mobf4pmbu" path="res://src/game/ui/panel_de_controles.gd" id="1_l41kx"]
+[ext_resource type="FontFile" path="res://assets/fonts/Default-Medium.tres" id="2_hevjs"]
+
+[node name="PanelDeControles" type="PanelContainer" unique_id=1752163164]
+script = ExtResource("1_l41kx")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1990429933]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="ControlContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1641128175]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/ControlContainer" unique_id=266906088]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+
+[node name="Input" type="Label" parent="MarginContainer/ControlContainer/PanelContainer2" unique_id=2095282390]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_hevjs")
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Action" type="Label" parent="MarginContainer/ControlContainer" unique_id=750981648]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_hevjs")
+text = "Move left"

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b6gmmo47n5kb0"
+path="res://.godot/imported/horror_sting.wav-0423b17b69fde95bc2bcaaf7e0464471.sample"
+
+[deps]
+
+source_file="res://assets/audio/effects/Musical Effects/horror_sting.wav"
+dest_files=["res://.godot/imported/horror_sting.wav-0423b17b69fde95bc2bcaaf7e0464471.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
